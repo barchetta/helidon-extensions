@@ -36,7 +36,7 @@
     <properties>
         <mainClass>io.helidon.extensions.jackson.jackson3.examples.declarative.Main</mainClass>
         <jackson.jackson-3.extension.version>1.0.0-SNAPSHOT</jackson.jackson-3.extension.version>
-        <version.lib.jackson>3.2.4</version.lib.jackson>
+        <version.lib.jackson>3.1.10</version.lib.jackson>
     </properties>
 
     <dependencies>

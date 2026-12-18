@@ -7,7 +7,7 @@ The extension starts at `1.0.0-SNAPSHOT` and is versioned independently of Helid
 
 The extension BOM manages only the extension's HTTP media module.
 Import the upstream Jackson BOM separately to align Jackson dependencies. The extension uses
-Jackson `3.2.4`, which requires the shared `com.fasterxml.jackson.core:jackson-annotations:2.22`.
+Jackson `3.1.10`, which requires the shared `com.fasterxml.jackson.core:jackson-annotations:2.21`.
 Place the upstream Jackson 3 BOM before Helidon or Jackson 2 BOM imports in the same POM,
 or import it in the application POM when Helidon dependency management is inherited from a parent.
 This prevents older Jackson 2 annotation management from overriding the version required by Jackson 3.
@@ -15,7 +15,7 @@ This prevents older Jackson 2 annotation management from overriding the version 
 ```xml
 <properties>
     <jackson.jackson-3.extension.version>1.0.0-SNAPSHOT</jackson.jackson-3.extension.version>
-    <version.lib.jackson>3.2.4</version.lib.jackson>
+    <version.lib.jackson>3.1.10</version.lib.jackson>
 </properties>
 <dependencyManagement>
     <dependencies>
@@ -151,16 +151,16 @@ Jackson 3 API, exception, coercion, and feature differences still apply.
 | Capability probing | Jackson 3 removed `canSerialize`/`canDeserialize`; an applicable JSON entity is attempted and unsupported types fail during reading/writing instead of being rejected by a preliminary mapper probe. |
 | Exceptions | Jackson 3 exceptions are unchecked. The integration still wraps Jackson reader/writer failures in its own `JacksonRuntimeException`. |
 
-One known difference concerns `java.time.Month`. With Jackson 3 `3.2.4`, `Month.NOVEMBER` is serialized as
-the zero-based month index `10`. Core Jackson 2 with Jackson `2.21.8` serializes it as the name `"NOVEMBER"`.
+One known difference concerns `java.time.Month`. With Jackson 3 `3.1.10`, `Month.NOVEMBER` is serialized as
+the zero-based month index `10`. Core Jackson 2 serializes it as the name `"NOVEMBER"`.
 For example, a `month` property containing that value has these JSON representations:
 
 | Mapper | JSON |
 | --- | --- |
-| This extension with Jackson 3 `3.2.4` | `{"month":10}` |
-| Core Jackson 2 with Jackson `2.21.8` | `{"month":"NOVEMBER"}` |
+| This extension with Jackson 3 `3.1.10` | `{"month":10}` |
+| Core Jackson 2 | `{"month":"NOVEMBER"}` |
 
-With Jackson 3 `3.2.4`, setting `WRITE_DATES_AS_TIMESTAMPS` to `false` or, independently,
+With Jackson 3 `3.1.10`, setting `WRITE_DATES_AS_TIMESTAMPS` to `false` or, independently,
 `WRITE_ENUMS_USING_INDEX` to `false` still yields `10` for `Month.NOVEMBER`.
 Do not assume that the ordinary enum-name default applies to this specialized serializer.
 
