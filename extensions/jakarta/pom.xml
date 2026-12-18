@@ -36,7 +36,7 @@
         <version.lib.jakartaee-bom>11.0.0</version.lib.jakartaee-bom>
         <version.lib.narayana>7.3.4.Final</version.lib.narayana>
         <version.lib.parsson>1.1.9</version.lib.parsson>
-        <version.lib.yasson>3.0.5</version.lib.yasson>
+        <version.lib.yasson>3.0.7</version.lib.yasson>
     </properties>
 
     <modules>
