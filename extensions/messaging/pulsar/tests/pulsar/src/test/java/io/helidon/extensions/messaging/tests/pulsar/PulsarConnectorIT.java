@@ -83,7 +83,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 class PulsarConnectorIT {
     private static final Duration WAIT_TIMEOUT = Duration.ofSeconds(20);
     private static final Duration NO_MESSAGE_TIMEOUT = Duration.ofSeconds(2);
-    private static final DockerImageName PULSAR_IMAGE = DockerImageName.parse("apachepulsar/pulsar:4.0.13");
+    private static final DockerImageName PULSAR_IMAGE = DockerImageName.parse("apachepulsar/pulsar:4.0.14");
     private static final String LEGACY_FAILURE_MESSAGE_HEADER = "helidon_messaging_dead_letter_failure_message";
     private static final String LEGACY_FAILURE_TYPE_HEADER = "helidon_messaging_dead_letter_failure_type";
 

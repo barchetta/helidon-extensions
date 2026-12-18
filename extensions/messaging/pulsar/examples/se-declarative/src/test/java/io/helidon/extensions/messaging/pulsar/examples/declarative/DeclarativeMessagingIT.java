@@ -42,7 +42,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 @Testcontainers(disabledWithoutDocker = true)
 class DeclarativeMessagingIT {
     @Container
-    private static final PulsarContainer PULSAR = new PulsarContainer(DockerImageName.parse("apachepulsar/pulsar:4.0.13"));
+    private static final PulsarContainer PULSAR = new PulsarContainer(DockerImageName.parse("apachepulsar/pulsar:4.0.14"));
 
     @Test
     @Timeout(90)

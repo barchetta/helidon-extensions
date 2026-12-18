@@ -267,7 +267,7 @@ shutdown never deletes the durable subscription.
 
 This connector is deliberately a class-path-only artifact: it has no `module-info.java`, and its compilation and tests
 disable the Maven module path. The upstream shaded `org.apache.pulsar:pulsar-client` implementation and
-`org.apache.pulsar:pulsar-client-api` must remain on the class path with the connector. Apache Pulsar 4.0.13 does not
+`org.apache.pulsar:pulsar-client-api` must remain on the class path with the connector. Apache Pulsar 4.0.14 does not
 provide a clean module-path distribution; putting those client artifacts on the module path exposes overlapping
 `org.apache.pulsar.client.api` and `org.apache.pulsar.common.schema` packages and JPMS rejects the configuration.
 Apache Pulsar tracks this limitation in [apache/pulsar#20853](https://github.com/apache/pulsar/issues/20853).

@@ -46,7 +46,7 @@
         <messaging.pulsar.extension.version>27.0.0-SNAPSHOT</messaging.pulsar.extension.version>
         <helidon.version>27.0.3</helidon.version>
         <version.java>27</version.java>
-        <version.lib.pulsar>4.0.13</version.lib.pulsar>
+        <version.lib.pulsar>4.0.14</version.lib.pulsar>
     </properties>
 
     <dependencyManagement>

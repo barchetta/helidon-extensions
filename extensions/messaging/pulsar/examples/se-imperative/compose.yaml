@@ -16,7 +16,7 @@
 
 services:
   pulsar:
-    image: apachepulsar/pulsar:4.0.13
+    image: apachepulsar/pulsar:4.0.14
     command: ["bin/pulsar", "standalone", "--advertised-address", "localhost"]
     ports:
       - "6650:6650"
