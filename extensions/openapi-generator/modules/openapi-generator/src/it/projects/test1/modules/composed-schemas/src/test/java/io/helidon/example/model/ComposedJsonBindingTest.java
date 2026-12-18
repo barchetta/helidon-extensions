@@ -37,6 +37,25 @@ class ComposedJsonBindingTest {
     }
 
     @Test
+    void singleMemberDirectBindingPreservesCanonicalDiscriminator() {
+        ApiError error = ApiError.builder().message("oops").build();
+        String json = jsonBinding.serialize(error, ApiError.class);
+        assertThat(occurrences(json, "\"kind\""), is(1));
+        assertThat(json, containsString("\"kind\":\"Error\""));
+        assertThat(json, containsString("\"message\":\"oops\""));
+
+        ApiError restored = jsonBinding.deserialize(json, ApiError.class);
+        assertEquals("Error", restored.kind());
+        assertEquals("oops", restored.message());
+    }
+
+    @Test
+    void singleMemberDirectBindingRejectsUnknownDiscriminator() {
+        assertThrows(RuntimeException.class,
+                     () -> jsonBinding.deserialize("{\"kind\":\"Other\",\"message\":\"oops\"}", ApiError.class));
+    }
+
+    @Test
     void oneOfDiscriminatorRoundTrip() {
         Cat cat = new Cat();
         cat.whiskers(7);

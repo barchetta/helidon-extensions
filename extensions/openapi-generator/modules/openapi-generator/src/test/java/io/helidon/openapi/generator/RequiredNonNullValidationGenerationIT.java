@@ -21,14 +21,18 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 
+import io.swagger.v3.core.util.Yaml;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.openapitools.codegen.DefaultGenerator;
 import org.openapitools.codegen.config.CodegenConfigurator;
 
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /** Required presence and nullability must independently participate in native validation. */
@@ -71,6 +75,75 @@ class RequiredNonNullValidationGenerationIT {
             assertThat(cause.getMessage(), containsString("Unsupported cascading validation request entity"));
             assertThat(cause.getMessage(), containsString(union));
         }
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"oneOf", "anyOf"})
+    void singleMemberUnionPreservesEnclosingProperties(String composition) throws Exception {
+        Path input = outputDir.resolve("enclosing-properties.yaml");
+        Files.writeString(input, """
+                openapi: 3.0.3
+                info:
+                  title: Enclosing Properties
+                  version: 1.0.0
+                paths:
+                  /problems:
+                    post:
+                      tags: [problems]
+                      operationId: saveProblem
+                      requestBody:
+                        required: true
+                        content:
+                          application/json:
+                            schema:
+                              $ref: '#/components/schemas/Problem'
+                      responses:
+                        '200':
+                          description: Saved problem
+                          content:
+                            application/json:
+                              schema:
+                                $ref: '#/components/schemas/Problem'
+                components:
+                  schemas:
+                    Error:
+                      type: object
+                      properties:
+                        message:
+                          type: string
+                    Problem:
+                      type: object
+                      required: [trackingId]
+                      properties:
+                        trackingId:
+                          type: string
+                      %s:
+                        - $ref: '#/components/schemas/Error'
+                """.formatted(composition));
+        var config = new CodegenConfigurator()
+                .setGeneratorName("helidon-declarative")
+                .setInputSpec(input.toString())
+                .setOutputDir(outputDir.toString())
+                .addAdditionalProperty("helidonVersion", "4.5.0");
+        new DefaultGenerator().opts(config.toClientOptInput()).generate();
+
+        String model = read("model/Problem.java");
+        assertThat(model, containsString("@Validation.NotNull\n    public String trackingId()"));
+        assertThat(model, containsString("public String message()"));
+        assertThat(read("api/ProblemsApi.java"),
+                   containsString("Problem saveProblem(@Validation.Valid @Http.Entity Problem "));
+
+        var published = Yaml.mapper().readTree(Files.readString(
+                outputDir.resolve("src/main/resources/META-INF/openapi.yaml")));
+        var problem = published.path("components").path("schemas").path("Problem");
+        assertEquals("string", problem.path("properties").path("trackingId").path("type").asText());
+        assertEquals(List.of("trackingId"), Yaml.mapper().convertValue(problem.path("required"), List.class));
+        assertEquals("#/components/schemas/Error", problem.path(composition).path(0).path("$ref").asText());
+        var operation = published.path("paths").path("/problems").path("post");
+        assertEquals("#/components/schemas/Problem", operation.path("requestBody").path("content")
+                .path("application/json").path("schema").path("$ref").asText());
+        assertEquals("#/components/schemas/Problem", operation.path("responses").path("200").path("content")
+                .path("application/json").path("schema").path("$ref").asText());
     }
 
     /** Verifies the real rendered accessor annotations and transitive request boundary. */
