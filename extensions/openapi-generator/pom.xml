@@ -44,7 +44,7 @@
     <properties>
         <openapi-generator.extension.version>4.0.0-SNAPSHOT</openapi-generator.extension.version>
         <!-- Compatibility baseline for building the generator -->
-        <helidon.version>4.5.0</helidon.version>
+        <helidon.version>4.5.8</helidon.version>
         <version.java>21</version.java>
 
         <version.lib.openapi-generator>7.28.0</version.lib.openapi-generator>

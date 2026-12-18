@@ -30,7 +30,7 @@
     <name>OpenAPI Generator IT Enum Defaults</name>
 
     <properties>
-        <helidon.version>4.5.0</helidon.version>
+        <helidon.version>4.5.8</helidon.version>
         <inputSpec>${project.baseUri}../../specs/enum-defaults.yaml</inputSpec>
         <skipGeneratedTests>false</skipGeneratedTests>
     </properties>

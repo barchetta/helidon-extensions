@@ -30,7 +30,7 @@
     <name>OpenAPI Generator IT Mixed Accessors</name>
 
     <properties>
-        <helidon.version>4.5.4</helidon.version>
+        <helidon.version>4.5.8</helidon.version>
         <inputSpec>${project.basedir}/../../specs/mixed-accessors.yaml</inputSpec>
         <skipGeneratedTests>false</skipGeneratedTests>
     </properties>

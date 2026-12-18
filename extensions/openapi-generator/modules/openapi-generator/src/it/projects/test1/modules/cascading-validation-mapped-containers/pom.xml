@@ -30,7 +30,7 @@
     <name>OpenAPI Generator IT Cascading Validation Mapped Containers</name>
 
     <properties>
-        <helidon.version>4.5.0</helidon.version>
+        <helidon.version>4.5.8</helidon.version>
         <inputSpec>${project.basedir}/../../specs/cascading-validation-mapped-containers.yaml</inputSpec>
         <skipGeneratedTests>false</skipGeneratedTests>
     </properties>

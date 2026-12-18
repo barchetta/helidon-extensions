@@ -30,7 +30,7 @@
     <name>OpenAPI Generator IT Base Path swagger2</name>
 
     <properties>
-        <helidon.version>4.5.0</helidon.version>
+        <helidon.version>4.5.8</helidon.version>
         <inputSpec>${project.basedir}/../../specs/base-path-swagger2.yaml</inputSpec>
         <skipGeneratedTests>false</skipGeneratedTests>
     </properties>
