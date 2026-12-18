@@ -16,6 +16,7 @@
 
 package io.helidon.example.model;
 
+import io.helidon.example.api.ComposedApi;
 import io.helidon.json.binding.JsonBinding;
 import org.junit.jupiter.api.Test;
 
@@ -23,11 +24,17 @@ import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.instanceOf;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ComposedJsonBindingTest {
 
     private final JsonBinding jsonBinding = JsonBinding.create();
+
+    @Test
+    void singleMemberUnionApiPreservesReturnType() throws NoSuchMethodException {
+        assertEquals(Problem.class, ComposedApi.class.getMethod("saveProblem", ApiError.class).getReturnType());
+    }
 
     @Test
     void oneOfDiscriminatorRoundTrip() {

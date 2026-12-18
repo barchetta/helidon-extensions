@@ -83,7 +83,7 @@ Add the generator as a dependency of `openapi-generator-maven-plugin`:
 <plugin>
     <groupId>org.openapitools</groupId>
     <artifactId>openapi-generator-maven-plugin</artifactId>
-    <version>7.11.0</version>
+    <version>7.28.0</version>
     <executions>
         <execution>
             <goals>
