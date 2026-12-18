@@ -55,11 +55,19 @@
         <!--
         Align with lc4j extension
         -->
-        <version.lib.oci>3.100.0</version.lib.oci>
+        <version.lib.oci>3.105.0</version.lib.oci>
+        <version.lib.jersey>3.0.18</version.lib.jersey>
     </properties>
 
     <dependencyManagement>
         <dependencies>
+            <dependency>
+                <groupId>org.glassfish.jersey</groupId>
+                <artifactId>jersey-bom</artifactId>
+                <version>${version.lib.jersey}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
             <dependency>
                 <groupId>com.oracle.oci.sdk</groupId>
                 <artifactId>oci-java-sdk-bom</artifactId>

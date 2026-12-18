@@ -37,7 +37,7 @@
     <properties>
         <mainClass>io.helidon.extensions.oci.v3.examples.declarative.Main</mainClass>
         <oci-v3.extension.version>27.0.0-SNAPSHOT</oci-v3.extension.version>
-        <version.lib.oci>3.100.0</version.lib.oci>
+        <version.lib.oci>3.105.0</version.lib.oci>
     </properties>
 
     <dependencies>
