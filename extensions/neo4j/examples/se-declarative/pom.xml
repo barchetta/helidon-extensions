@@ -37,7 +37,8 @@
         <mainClass>io.helidon.extensions.neo4j.examples.declarative.Main</mainClass>
         <neo4j.extension.version>27.0.0-SNAPSHOT</neo4j.extension.version>
         <neo4j-harness.version>5.26.22</neo4j-harness.version>
-        <version.lib.neo4j>6.0.2</version.lib.neo4j>
+        <version.lib.neo4j>6.5.0</version.lib.neo4j>
+        <version.lib.netty>4.2.22.Final</version.lib.netty>
     </properties>
 
     <dependencies>
@@ -116,6 +117,13 @@
 
     <dependencyManagement>
         <dependencies>
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-bom</artifactId>
+                <version>${version.lib.netty}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
             <dependency>
                 <groupId>org.neo4j.driver</groupId>
                 <artifactId>neo4j-java-driver-bom</artifactId>

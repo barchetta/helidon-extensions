@@ -49,11 +49,19 @@
         - change it in all example POM files in parent section, as that cannot use a property
         -->
         <helidon.version>27.0.3</helidon.version>
-        <version.lib.neo4j>6.0.2</version.lib.neo4j>
+        <version.lib.neo4j>6.5.0</version.lib.neo4j>
+        <version.lib.netty>4.2.22.Final</version.lib.netty>
     </properties>
 
     <dependencyManagement>
         <dependencies>
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-bom</artifactId>
+                <version>${version.lib.netty}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
             <dependency>
                 <groupId>org.neo4j.driver</groupId>
                 <artifactId>neo4j-java-driver-bom</artifactId>
