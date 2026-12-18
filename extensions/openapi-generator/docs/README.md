@@ -337,10 +337,9 @@ The generator supports these schema-composition keywords:
   object model schemas; primitive, array, map, and inline members fail generation
   with a clear unsupported-shape message.
 
-OpenAPI Generator simplifies single-member `oneOf` and `anyOf` schemas to their
-member schema before Helidon processes them. These schemas use the member's Java
-type rather than a separate union interface; discriminator metadata on the union
-does not produce a union converter.
+The generator disables OpenAPI Generator's `SIMPLIFY_ONEOF_ANYOF` normalization
+rule to preserve union interfaces and discriminator validation, including unions
+with a single member.
 
 For union schemas, generated converters buffer the JSON object and use the OpenAPI
 discriminator when one is present, so the discriminator can appear anywhere in

@@ -112,15 +112,9 @@ class AuthoritativeDiscriminatorGenerationIT {
                   properties:
                     cat:
                       type: string
-                Dog:
-                  type: object
-                  properties:
-                    dog:
-                      type: string
                 Choice:
                   oneOf:
                     - $ref: '#/components/schemas/Cat'
-                    - $ref: '#/components/schemas/Dog'
                   discriminator:
                     propertyName: kind
                     mapping:
