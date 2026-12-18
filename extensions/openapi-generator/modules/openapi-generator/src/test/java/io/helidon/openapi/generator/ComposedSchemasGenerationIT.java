@@ -32,6 +32,7 @@ import org.openapitools.codegen.config.CodegenConfigurator;
 import static org.hamcrest.CoreMatchers.containsString;
 import static org.hamcrest.CoreMatchers.not;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class ComposedSchemasGenerationIT {
@@ -158,14 +159,16 @@ class ComposedSchemasGenerationIT {
         assertThat(content, containsString("Pet savePet("));
         assertThat(content, containsString("Contact saveContact("));
         assertThat(content, containsString("Extended getExtended("));
-        assertThat(content, containsString("Problem saveProblem("));
+        assertThat(content, containsString("ApiError saveProblem("));
         assertThat(content, containsString("NullablePet saveNullablePet("));
     }
 
     @Test
-    void unmappedDiscriminatorDefaultsToSchemaName() throws IOException {
-        String content = read(modelFile("Problem.java"));
-        assertThat(content, containsString("case \"Error\" -> deserializeApiError(jsonObject)"));
+    void singleMemberUnionUsesMemberModel() throws IOException {
+        assertFalse(modelFile("Problem.java").exists());
+        String content = read(modelFile("ApiError.java"));
+        assertThat(content, containsString("public class ApiError"));
+        assertThat(content, not(containsString("implements Problem")));
     }
 
     @Test

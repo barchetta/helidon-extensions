@@ -53,7 +53,7 @@ class RequiredNonNullValidationGenerationIT {
     void rejectsRequiredOnlyUnionRequestValidation() throws Exception {
         Path resource = Paths.get(getClass().getClassLoader().getResource("composed-schemas.yaml").toURI());
         String fixture = Files.readString(resource);
-        for (String union : List.of("Pet", "Contact", "Problem", "NullablePet")) {
+        for (String union : List.of("Pet", "Contact", "NullablePet")) {
             Path input = outputDir.resolve(union + ".yaml");
             Files.writeString(input, fixture.replace("\n              $ref: '#/components/schemas/Cat'",
                                                     "\n              $ref: '#/components/schemas/" + union + "'"));
@@ -71,6 +71,26 @@ class RequiredNonNullValidationGenerationIT {
             assertThat(cause.getMessage(), containsString("Unsupported cascading validation request entity"));
             assertThat(cause.getMessage(), containsString(union));
         }
+    }
+
+    @Test
+    void singleMemberUnionRequestValidatesMember() throws Exception {
+        Path resource = Paths.get(getClass().getClassLoader().getResource("composed-schemas.yaml").toURI());
+        Path input = outputDir.resolve("single-member.yaml");
+        Files.writeString(input, Files.readString(resource)
+                .replace("\n              $ref: '#/components/schemas/Cat'",
+                         "\n              $ref: '#/components/schemas/Problem'"));
+        var config = new CodegenConfigurator()
+                .setGeneratorName("helidon-declarative")
+                .setInputSpec(input.toString())
+                .setOutputDir(outputDir.toString())
+                .addAdditionalProperty("helidonVersion", "4.5.0");
+        new DefaultGenerator().opts(config.toClientOptInput()).generate();
+        assertThat(read("api/ComposedApi.java"), containsString("@Validation.Valid @Http.Entity ApiError"));
+        String model = read("model/ApiError.java");
+        assertThat(model, containsString("@Validation.Validated"));
+        assertThat(model, containsString("@Validation.NotNull\n    public String kind()"));
+        assertThat(model, containsString("@Validation.NotNull\n    public String message()"));
     }
 
     /** Verifies the real rendered accessor annotations and transitive request boundary. */
