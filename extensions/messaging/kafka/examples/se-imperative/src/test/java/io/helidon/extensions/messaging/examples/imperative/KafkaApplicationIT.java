@@ -39,7 +39,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 @Testcontainers(disabledWithoutDocker = true)
 class KafkaApplicationIT {
     @Container
-    private static final KafkaContainer KAFKA = new KafkaContainer("apache/kafka:4.3.1")
+    private static final KafkaContainer KAFKA = new KafkaContainer("apache/kafka:4.3.2")
             .withEnv("KAFKA_AUTO_CREATE_TOPICS_ENABLE", "true");
 
     @Test

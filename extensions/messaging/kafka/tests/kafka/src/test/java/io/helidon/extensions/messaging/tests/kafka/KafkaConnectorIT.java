@@ -133,7 +133,7 @@ class KafkaConnectorIT {
     private static final Duration WAIT_TIMEOUT = Duration.ofSeconds(20);
     private static final Duration POLL_TIMEOUT = Duration.ofMillis(200);
     private static final Duration ADMIN_POLL_TIMEOUT = Duration.ofSeconds(1);
-    private static final DockerImageName KAFKA_IMAGE = DockerImageName.parse("apache/kafka:4.3.1");
+    private static final DockerImageName KAFKA_IMAGE = DockerImageName.parse("apache/kafka:4.3.2");
     private static final String LEGACY_FAILURE_MESSAGE_HEADER = "helidon_messaging_dead_letter_failure_message";
     private static final String LEGACY_FAILURE_TYPE_HEADER = "helidon_messaging_dead_letter_failure_type";
 
