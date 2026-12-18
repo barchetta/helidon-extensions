@@ -312,6 +312,7 @@
                         </excludes>
                         <formats>
                             <format>HTML</format>
+                            <format>JSON</format>
                         </formats>
                         <suppressionFiles>
                             <!--suppress UnresolvedMavenProperty -->
