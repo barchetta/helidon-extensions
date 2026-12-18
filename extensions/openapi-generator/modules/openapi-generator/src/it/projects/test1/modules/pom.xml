@@ -152,7 +152,7 @@
                 <plugin>
                     <groupId>org.openapitools</groupId>
                     <artifactId>openapi-generator-maven-plugin</artifactId>
-                    <version>7.11.0</version>
+                    <version>@version.lib.openapi-generator@</version>
                 </plugin>
                 <plugin>
                     <groupId>org.codehaus.mojo</groupId>

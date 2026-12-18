@@ -144,6 +144,7 @@ public class HelidonDeclarativeCodegen extends AbstractJavaCodegen {
         jsonStringEnums = new JsonStringEnumSupport(this::toEnumVarName, this::toModelName);
 
         outputFolder = "generated-code/helidon-declarative";
+        openapiNormalizer.put("SIMPLIFY_ONEOF_ANYOF", "false");
         // Setting the fields directly configures where templates are resolved from
         templateDir = "helidon-declarative";
         embeddedTemplateDir = "helidon-declarative";

@@ -83,7 +83,7 @@ Add the generator as a dependency of `openapi-generator-maven-plugin`:
 <plugin>
     <groupId>org.openapitools</groupId>
     <artifactId>openapi-generator-maven-plugin</artifactId>
-    <version>7.11.0</version>
+    <version>7.28.0</version>
     <executions>
         <execution>
             <goals>
@@ -336,6 +336,10 @@ The generator supports these schema-composition keywords:
   ambiguous structural matches during deserialization. Members must be referenced
   object model schemas; primitive, array, map, and inline members fail generation
   with a clear unsupported-shape message.
+
+The generator disables OpenAPI Generator's `SIMPLIFY_ONEOF_ANYOF` normalization
+rule to preserve union interfaces and discriminator validation, including unions
+with a single member.
 
 For union schemas, generated converters buffer the JSON object and use the OpenAPI
 discriminator when one is present, so the discriminator can appear anywhere in
