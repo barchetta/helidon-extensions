@@ -23,6 +23,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import io.helidon.common.media.type.MediaType;
 import io.helidon.config.Config;
+import io.helidon.config.ConfigSources;
 import io.helidon.extensions.hashicorp.vault.VaultConfig;
 import io.helidon.extensions.hashicorp.vault.rest.ApiRequest;
 import io.helidon.extensions.hashicorp.vault.rest.ApiResponse;
@@ -119,6 +120,8 @@ class TokenVaultAuthRedirectTest {
 
     private static SimpleResponse invokeHealth(WebServer trustedVault) {
         VaultConfig vaultConfig = VaultConfig.builder()
+                .config(Config.just(ConfigSources.create(
+                        Map.of("web-client.follow-cross-origin-redirects", "true"))))
                 .address("http://127.0.0.1:" + trustedVault.port())
                 .baseNamespace(VAULT_NAMESPACE)
                 .buildPrototype();
